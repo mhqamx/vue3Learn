@@ -1,0 +1,37 @@
+/**
+ * 【知识点 8: Pinia - 应用全局状态】
+ * 管理侧边栏折叠、主题、语言等应用级状态
+ */
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+
+export const useAppStore = defineStore('app', () => {
+  // 侧边栏是否折叠
+  const sidebarCollapsed = ref(false)
+  // 当前语言
+  const language = ref<'zh-CN' | 'en'>('zh-CN')
+  // 主题色
+  const themeColor = ref('#409eff')
+
+  function toggleSidebar() {
+    sidebarCollapsed.value = !sidebarCollapsed.value
+  }
+
+  function setLanguage(lang: 'zh-CN' | 'en') {
+    language.value = lang
+  }
+
+  function setThemeColor(color: string) {
+    themeColor.value = color
+    document.documentElement.style.setProperty('--el-color-primary', color)
+  }
+
+  return {
+    sidebarCollapsed,
+    language,
+    themeColor,
+    toggleSidebar,
+    setLanguage,
+    setThemeColor,
+  }
+})

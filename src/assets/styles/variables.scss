@@ -1,0 +1,20 @@
+// 【知识点 20: SCSS 全局变量】
+// 通过 vite.config.ts 的 additionalData 自动注入到每个 SCSS 文件
+
+// 颜色变量
+$primary-color: #409eff;
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 布局变量
+$sidebar-width: 210px;
+$sidebar-collapsed-width: 64px;
+$header-height: 50px;
+$tags-view-height: 34px;
+
+// 文字变量
+$font-size-base: 14px;
+$font-size-small: 12px;
+$font-size-large: 16px;
