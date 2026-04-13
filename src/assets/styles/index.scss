@@ -63,3 +63,55 @@ a {
   margin-bottom: 20px;
   color: #303133;
 }
+
+// ─── 全局暗黑模式 ──────────────────────────────────────
+// Element Plus 组件通过 html.dark 自动切换；
+// 以下补充自定义布局和内容区的暗色覆盖。
+html.dark {
+  color-scheme: dark;
+
+  body,
+  #app {
+    background: #141618;
+    color: #cfd3dc;
+  }
+
+  // 主布局
+  .el-container,
+  .el-aside,
+  .el-header,
+  .el-main {
+    background: #141618;
+  }
+
+  // aside 侧边栏背景
+  .el-aside {
+    background: #1d2024;
+  }
+
+  // header 顶栏
+  .el-header {
+    background: #1d2024;
+    border-bottom: 1px solid #2e3035;
+  }
+
+  // main 内容区背景
+  .el-main {
+    background: #141618;
+  }
+
+  // 通用教学 demo 卡片
+  .demo-section {
+    background: #1d2024;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+    h3 {
+      color: #cfd3dc;
+      border-bottom-color: #2e3035;
+    }
+  }
+
+  .page-title {
+    color: #cfd3dc;
+  }
+}

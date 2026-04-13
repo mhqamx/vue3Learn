@@ -12,11 +12,15 @@
 </template>
 
 <script setup lang="ts">
-/**
- * App.vue 是 Vue 应用的根组件
- * <router-view> 会根据当前 URL 渲染对应的路由组件
- * v-slot="{ Component }" 获取当前路由组件，配合 <transition> 实现过渡
- */
+import { onMounted } from 'vue'
+import { useAppStore } from '@/stores/modules/app'
+
+const appStore = useAppStore()
+
+// 页面刷新时，将 localStorage 恢复的 isDark 同步到 html.dark class
+onMounted(() => {
+  appStore.syncDarkToDom()
+})
 </script>
 
 <style>

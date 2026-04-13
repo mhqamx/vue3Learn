@@ -12,6 +12,8 @@ export const useAppStore = defineStore('app', () => {
   const language = ref<'zh-CN' | 'en'>('zh-CN')
   // 主题色
   const themeColor = ref('#409eff')
+  // 暗黑模式
+  const isDark = ref(false)
 
   function toggleSidebar() {
     sidebarCollapsed.value = !sidebarCollapsed.value
@@ -26,12 +28,25 @@ export const useAppStore = defineStore('app', () => {
     document.documentElement.style.setProperty('--el-color-primary', color)
   }
 
+  function toggleDark() {
+    isDark.value = !isDark.value
+    document.documentElement.classList.toggle('dark', isDark.value)
+  }
+
+  // 初始化时将持久化的 isDark 状态同步到 DOM（由 App.vue onMounted 调用）
+  function syncDarkToDom() {
+    document.documentElement.classList.toggle('dark', isDark.value)
+  }
+
   return {
     sidebarCollapsed,
     language,
     themeColor,
+    isDark,
     toggleSidebar,
     setLanguage,
     setThemeColor,
+    toggleDark,
+    syncDarkToDom,
   }
 })

@@ -5,7 +5,7 @@
  * 这里实现了一个简易的 localStorage 持久化插件
  */
 import type { PiniaPluginContext } from 'pinia'
-import { toRaw } from 'vue'
+import { toRaw, isRef } from 'vue'
 
 export function createPersistedState() {
   return (context: PiniaPluginContext) => {
@@ -23,11 +23,20 @@ export function createPersistedState() {
     }
 
     // $subscribe: 监听 state 变化，自动保存到 localStorage
+    // Setup Store 的 state 内部是 Ref 对象，需用 isRef 逐一取 .value，
+    // 否则 toRaw(state) 仍含 ReactiveEffect 循环引用导致 JSON.stringify 报错
     store.$subscribe(
       (_mutation, state) => {
-        localStorage.setItem(storageKey, JSON.stringify(toRaw(state)))
+        const raw = toRaw(state)
+        const serializable: Record<string, unknown> = {}
+        for (const key in raw) {
+          const val = (raw as Record<string, unknown>)[key]
+          if (typeof val === 'function') continue
+          serializable[key] = isRef(val) ? toRaw(val.value) : toRaw(val)
+        }
+        localStorage.setItem(storageKey, JSON.stringify(serializable))
       },
-      { detached: true } // detached: 组件卸载后仍然保持监听
+      { detached: true },
     )
   }
 }

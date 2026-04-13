@@ -27,6 +27,13 @@
 
     <!-- 右侧工具栏 -->
     <div class="header-right">
+      <!-- 暗黑模式切换 -->
+      <el-tooltip :content="appStore.isDark ? '切换亮色' : '切换暗色'" placement="bottom">
+        <span class="header-action" @click="appStore.toggleDark()">
+          <el-icon><component :is="appStore.isDark ? 'Sunny' : 'Moon'" /></el-icon>
+        </span>
+      </el-tooltip>
+
       <!-- 语言切换（知识点 14） -->
       <el-dropdown @command="handleLangChange">
         <span class="header-action">
@@ -154,6 +161,11 @@ function handleUserCommand(command: string) {
   &:hover {
     background-color: #f5f7fa;
   }
+}
+
+// 暗黑模式下 hover 背景
+:global(.dark) .header-action:hover {
+  background-color: #2c2f35;
 }
 
 .user-info {

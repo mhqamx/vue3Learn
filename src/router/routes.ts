@@ -35,6 +35,14 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '仪表盘', icon: 'Odometer', requiresAuth: true },
       },
 
+      // ----- 审批流程 -----
+      {
+        path: 'workflow',
+        name: 'ApprovalFlow',
+        component: () => import('@/views/workflow/ApprovalFlow.vue'),
+        meta: { title: '审批流程', icon: 'Share', requiresAuth: true },
+      },
+
       // ----- 教学专区 -----
       {
         path: 'tutorial',
